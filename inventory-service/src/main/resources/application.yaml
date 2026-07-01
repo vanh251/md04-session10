@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/inventory_db
+    username: postgres
+    password: vietanh2k5
+  jpa:
+    hibernate:
+      ddl-auto: update
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      # Định danh nhóm Consumer. Đảm bảo nếu chạy 3 instances thì 1 tin nhắn chỉ 1 máy xử lý
+      group-id: inventory-group
+      # Đọc dữ liệu từ đầu nếu chưa có offset
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        # Cho phép ép kiểu JSON về các object trong mọi package
+        spring.json.trusted.packages: "*"
+server:
+  port: 8082
